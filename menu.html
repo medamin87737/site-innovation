@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChoufProduitTN - Mon Profil Santé</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a400c 0%, #062609 50%, #031905 100%);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+        }
+
+        .phone-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+            filter: drop-shadow(0 25px 50px rgba(0,0,0,0.5));
+        }
+
+        .phone-frame {
+            width: 280px;
+            height: 540px;
+            background: #000;
+            border-radius: 45px;
+            border: 12px solid #1a1a1a;
+            box-shadow:
+                    inset 0 0 0 1px #333,
+                    0 20px 40px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .top-notch {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 30px;
+            background: #000;
+            border-radius: 15px;
+            z-index: 100;
+            border: 1px solid #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0a400c 0%, #1d7b23 100%);
+            color: white;
+            padding: 50px 20px 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 2px 20px rgba(10, 64, 12, 0.3);
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 50px;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.1);
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+
+        .app-name {
+            font-size: 13px;
+            opacity: 0.9;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .profile-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 2px;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: #0a400c;
+            border-radius: 2px;
+        }
+
+        .section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            width: 100%;
+        }
+
+        .section-title {
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            background: #0a400c;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+            width: 100%;
+        }
+
+        .form-label {
+            display: block;
+            color: #ccc;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 11px 14px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #0a400c;
+            background: rgba(10, 64, 12, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #666;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+            width: 100%;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-1px);
+        }
+
+        .checkbox-item input {
+            accent-color: #0a400c;
+            flex-shrink: 0;
+        }
+
+        .checkbox-item label {
+            color: #ccc;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .other-input {
+            margin-top: 8px;
+            width: 100%;
+            padding: 9px 11px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 11px;
+            display: none;
+        }
+
+        .checkbox-item.active {
+            background: rgba(10, 64, 12, 0.2);
+            border-color: #0a400c;
+        }
+
+        .checkbox-item.active label {
+            color: #4caf50;
+        }
+
+        .diet-options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+            width: 100%;
+        }
+
+        .diet-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .diet-option:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .diet-option.selected {
+            background: rgba(10, 64, 12, 0.2);
+            border-color: #0a400c;
+        }
+
+        .diet-icon {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .diet-label {
+            color: #ccc;
+            font-size: 12px;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .diet-option.selected .diet-label {
+            color: #4caf50;
+        }
+
+        .allergy-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .allergy-chip {
+            padding: 7px 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            color: #ccc;
+            font-size: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .allergy-chip:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .allergy-chip.selected {
+            background: rgba(244, 67, 54, 0.2);
+            border-color: #f44336;
+            color: #ff6b6b;
+        }
+
+        .save-section {
+            background: linear-gradient(135deg, #0a400c 0%, #1d7b23 100%);
+            border-radius: 15px;
+            padding: 18px;
+            text-align: center;
+            margin-top: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 100%;
+        }
+
+        .save-title {
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .save-description {
+            color: rgba(255,255,255,0.8);
+            font-size: 11px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            text-align: center;
+            width: 100%;
+        }
+
+        .save-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-width: 200px;
+        }
+
+        .save-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Navigation iPhone */
+        .nav-tabs {
+            display: flex;
+            background: rgba(17, 17, 17, 0.95);
+            border-top: 1px solid #333;
+            padding: 8px 0;
+            backdrop-filter: blur(10px);
+            width: 100%;
+        }
+
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 6px 4px;
+            color: #666;
+            text-decoration: none;
+            font-size: 9px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .nav-tab.active {
+            color: #0a400c;
+        }
+
+        .nav-tab.active .nav-icon {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 8px rgba(10, 64, 12, 0.5));
+        }
+
+        .nav-icon {
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-label {
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        .shadow {
+            position: absolute;
+            bottom: -40px;
+            width: 220px;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            filter: blur(20px);
+            opacity: 0.8;
+        }
+
+        .notification {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 64, 12, 0.9);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(29, 123, 35, 0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 300;
+            animation: notificationSlide 0.5s ease-out;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        @keyframes notificationSlide {
+            0% { transform: translateX(-50%) translateY(-20px); opacity: 0; }
+            100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            margin: 8px 0;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0a400c, #1d7b23);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .completion-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 11px;
+            margin-bottom: 6px;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Conteneur pour centrer le bouton */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .example-badge {
+            background: rgba(10, 64, 12, 0.3);
+            color: #4caf50;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 500;
+            margin-left: 8px;
+            border: 1px solid rgba(10, 64, 12, 0.5);
+        }
+    </style>
+</head>
+<body>
+<div class="phone-container">
+    <div class="phone-frame">
+        <div class="top-notch"></div>
+
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="logo-section">
+                <div class="logo">ChoufProduit</div>
+                <div class="app-name">ChoufProduitTN</div>
+                <div class="profile-title">Mon Profil Santé</div>
+            </div>
+        </div>
+
+        <!-- Contenu principal -->
+        <div class="content">
+            <!-- Section Informations Générales -->
+            <div class="section">
+                <div class="section-title">👤 Informations Générales</div>
+
+                <div class="form-group">
+                    <label class="form-label">Nom (Optionnel) <span class="example-badge">User X</span></label>
+                    <input type="text" class="form-input" placeholder="Votre nom complet" id="userName" value="Mohamed Ben Ali">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Âge <span class="example-badge">35 ans</span></label>
+                    <input type="number" class="form-input" placeholder="Votre âge" id="userAge" min="1" max="120" value="35">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Sexe <span class="example-badge">Sélectionnez</span></label>
+                    <select class="form-select" id="userGender">
+                        <option value="">Sélectionnez votre sexe</option>
+                        <option value="male" selected>Homme</option>
+                        <option value="female">Femme</option>
+                        <option value="other">Autre</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section État de Santé -->
+            <div class="section">
+                <div class="section-title">🏥 État de Santé</div>
+                <div class="form-label">Maladies chroniques <span class="example-badge">Sélectionnez au moins une</span></div>
+
+                <div class="checkbox-grid">
+                    <div class="checkbox-item active" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" id="diabetes" checked>
+                        <label for="diabetes">Diabète</label>
+                    </div>
+                    <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" id="hypertension">
+                        <label for="hypertension">Pression artérielle</label>
+                    </div>
+                    <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" id="cholesterol">
+                        <label for="cholesterol">Cholestérol</label>
+                    </div>
+                    <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" id="obesity">
+                        <label for="obesity">Obésité</label>
+                    </div>
+                    <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" id="asthma">
+                        <label for="asthma">Asthme</label>
+                    </div>
+                    <div class="checkbox-item" onclick="toggleCheckbox(this, 'otherCondition')">
+                        <input type="checkbox" id="otherCondition">
+                        <label for="otherCondition">Autre (précisez)</label>
+                    </div>
+                </div>
+
+                <input type="text" class="other-input" id="otherConditionInput" placeholder="Précisez votre condition">
+            </div>
+
+            <!-- Section Régime Alimentaire -->
+            <div class="section">
+                <div class="section-title">🥗 Régime Alimentaire</div>
+                <div class="form-label">Type de régime <span class="example-badge">Choisissez une option</span></div>
+
+                <div class="diet-options">
+                    <div class="diet-option" onclick="selectDiet(this)">
+                        <div class="diet-icon">🍃</div>
+                        <div class="diet-label">Végétarien</div>
+                    </div>
+                    <div class="diet-option" onclick="selectDiet(this)">
+                        <div class="diet-icon">🌿</div>
+                        <div class="diet-label">Végétalien</div>
+                    </div>
+                    <div class="diet-option" onclick="selectDiet(this)">
+                        <div class="diet-icon">🚫🌾</div>
+                        <div class="diet-label">Sans gluten</div>
+                    </div>
+                    <div class="diet-option selected" onclick="selectDiet(this)">
+                        <div class="diet-icon">⚖️</div>
+                        <div class="diet-label">Équilibré</div>
+                    </div>
+                    <div class="diet-option" onclick="selectDiet(this)">
+                        <div class="diet-icon">🥩</div>
+                        <div class="diet-label">Keto / Low-carb</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Mode de Vie -->
+            <div class="section">
+                <div class="section-title">💪 Mode de Vie</div>
+
+                <div class="form-group">
+                    <label class="form-label">Niveau d'activité physique <span class="example-badge">Sélectionnez</span></label>
+                    <select class="form-select" id="activityLevel">
+                        <option value="">Sélectionnez votre niveau</option>
+                        <option value="sedentary">Sédentaire</option>
+                        <option value="light" selected>Léger</option>
+                        <option value="moderate">Modéré</option>
+                        <option value="active">Actif</option>
+                        <option value="very-active">Très actif</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Objectifs de santé <span class="example-badge">Choisissez un objectif</span></label>
+                    <select class="form-select" id="healthGoals">
+                        <option value="">Sélectionnez vos objectifs</option>
+                        <option value="weight-loss" selected>Perte de poids</option>
+                        <option value="energy">Amélioration de l'énergie</option>
+                        <option value="heart">Santé cardiaque</option>
+                        <option value="immunity">Renforcement immunitaire</option>
+                        <option value="muscle">Prise de muscle</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section Allergies -->
+            <div class="section">
+                <div class="section-title">⚠️ Allergies & Intolérances</div>
+                <div class="form-label">Composants à éviter <span class="example-badge">Cliquez pour sélectionner</span></div>
+
+                <div class="allergy-chips">
+                    <div class="allergy-chip selected" onclick="toggleAllergy(this)">Noix</div>
+                    <div class="allergy-chip" onclick="toggleAllergy(this)">Lactose</div>
+                    <div class="allergy-chip selected" onclick="toggleAllergy(this)">Gluten</div>
+                    <div class="allergy-chip" onclick="toggleAllergy(this)">Soja</div>
+                    <div class="allergy-chip" onclick="toggleAllergy(this)">Fruits de mer</div>
+                    <div class="allergy-chip" onclick="toggleAllergy(this)">Œufs</div>
+                    <div class="allergy-chip selected" onclick="toggleAllergy(this)">Arachides</div>
+                    <div class="allergy-chip" onclick="toggleAllergy(this)">Sulfites</div>
+                </div>
+
+                <input type="text" class="form-input" style="margin-top: 8px;" placeholder="Autres allergies (séparées par des virgules)" value="Pollen, Acariens">
+            </div>
+
+            <!-- Section Sauvegarde -->
+            <div class="save-section">
+                <div class="save-title">✅ Profil Complet</div>
+                <div class="completion-text">
+                    Votre profil santé est complété à <span id="completionPercent">85%</span>
+                </div>
+
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill" id="progressFill" style="width: 85%"></div>
+                </div>
+
+                <div class="save-description">
+                    Votre profil est bien rempli ! Sauvegardez pour activer les recommandations personnalisées.
+                </div>
+
+                <div class="button-container">
+                    <button class="save-btn" onclick="saveProfile()">
+                        💾 Sauvegarder & Activer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div class="notification" id="notification"></div>
+
+        <!-- Navigation iPhone Dynamique -->
+        <div class="nav-tabs">
+            <a href="index.html" class="nav-tab" onclick="activateTab(this)">
+                <div class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z"
+                              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="nav-label">Accueil</div>
+            </a>
+            <a href="scan.html" class="nav-tab" onclick="activateTab(this)">
+                <div class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M2 9H6V5H2V9ZM2 13H6V17H2V13ZM18 9H22V5H18V9ZM18 13H22V17H18V13ZM8 9H12V5H8V9ZM8 17H12V13H8V17Z"
+                              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 2V6H15V2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 18V22H15V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="nav-label">Scanner</div>
+            </a>
+            <a href="profile.html" class="nav-tab active" onclick="activateTab(this)">
+                <div class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21"
+                              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z"
+                              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="nav-label">Profil</div>
+            </a>
+            <a href="history.html" class="nav-tab" onclick="activateTab(this)">
+                <div class="nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 8V12L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 6V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="nav-label">Historique</div>
+            </a>
+        </div>
+
+        <style>
+            /* Navigation iPhone Dynamique */
+            .nav-tabs {
+                display: flex;
+                background: rgba(17, 17, 17, 0.98);
+                border-top: 1px solid #333;
+                padding: 10px 0;
+                backdrop-filter: blur(20px);
+                width: 100%;
+                position: relative;
+            }
+
+            .nav-tab {
+                flex: 1;
+                text-align: center;
+                padding: 8px 4px;
+                color: #666;
+                text-decoration: none;
+                font-size: 9px;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 4px;
+                position: relative;
+                background: none;
+                border: none;
+                cursor: pointer;
+            }
+
+            .nav-tab::before {
+                content: '';
+                position: absolute;
+                top: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 0;
+                height: 3px;
+                background: linear-gradient(90deg, #0a400c, #1d7b23);
+                border-radius: 2px;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                opacity: 0;
+            }
+
+            .nav-tab.active {
+                color: #0a400c;
+            }
+
+            .nav-tab.active::before {
+                width: 24px;
+                opacity: 1;
+            }
+
+            .nav-tab.active .nav-icon {
+                transform: scale(1.15);
+                color: #0a400c;
+                filter: drop-shadow(0 2px 8px rgba(10, 64, 12, 0.4));
+            }
+
+            .nav-tab:hover {
+                color: #888;
+                transform: translateY(-1px);
+            }
+
+            .nav-tab:hover .nav-icon {
+                transform: scale(1.1);
+            }
+
+            .nav-icon {
+                width: 22px;
+                height: 22px;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                color: currentColor;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .nav-icon svg {
+                width: 100%;
+                height: 100%;
+                transition: all 0.3s ease;
+            }
+
+            .nav-label {
+                font-size: 9px;
+                font-weight: 600;
+                letter-spacing: 0.3px;
+                transition: all 0.3s ease;
+            }
+
+            .nav-tab.active .nav-label {
+                font-weight: 700;
+                color: #0a400c;
+            }
+
+            /* Animation de pulse pour l'onglet actif */
+            @keyframes pulse-glow {
+                0% {
+                    filter: drop-shadow(0 2px 8px rgba(10, 64, 12, 0.4));
+                }
+                50% {
+                    filter: drop-shadow(0 2px 12px rgba(10, 64, 12, 0.6));
+                }
+                100% {
+                    filter: drop-shadow(0 2px 8px rgba(10, 64, 12, 0.4));
+                }
+            }
+
+            .nav-tab.active .nav-icon {
+                animation: pulse-glow 2s ease-in-out infinite;
+            }
+
+            /* Effet de transition entre les pages */
+            .page-transition {
+                opacity: 0;
+                transform: translateY(10px);
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .page-transition.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        </style>
+
+        <script>
+            // Gestion dynamique de la navigation
+            function activateTab(clickedTab) {
+                // Retirer la classe active de tous les onglets
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+
+                // Ajouter la classe active à l'onglet cliqué
+                clickedTab.classList.add('active');
+
+                // Animation de feedback
+                clickedTab.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    clickedTab.style.transform = '';
+                }, 150);
+
+                // Simulation de changement de page (dans une vraie app, ce serait une redirection)
+                simulatePageTransition(clickedTab.getAttribute('href'));
+            }
+
+            function simulatePageTransition(page) {
+                // Ajouter une classe de transition à tout le contenu
+                const content = document.querySelector('.content');
+                if (content) {
+                    content.classList.add('page-transition');
+
+                    setTimeout(() => {
+                        // Ici, vous chargeriez le nouveau contenu
+                        console.log('Navigation vers:', page);
+
+                        // Simuler le chargement
+                        setTimeout(() => {
+                            content.classList.remove('page-transition');
+                            content.classList.add('active');
+                        }, 200);
+                    }, 100);
+                }
+            }
+
+            // Détection automatique de l'onglet actif basé sur l'URL
+            function setActiveTabBasedOnUrl() {
+                const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+                const tabs = document.querySelectorAll('.nav-tab');
+
+                tabs.forEach(tab => {
+                    const tabPage = tab.getAttribute('href');
+                    if (tabPage === currentPage) {
+                        tab.classList.add('active');
+                    } else {
+                        tab.classList.remove('active');
+                    }
+                });
+            }
+
+            // Initialisation au chargement
+            document.addEventListener('DOMContentLoaded', function() {
+                setActiveTabBasedOnUrl();
+
+                // Ajouter des écouteurs d'événements pour le clavier
+                document.addEventListener('keydown', function(e) {
+                    // Navigation au clavier (accessibilité)
+                    if (e.altKey) {
+                        switch(e.key) {
+                            case '1':
+                                document.querySelector('.nav-tab[href="index.html"]').click();
+                                break;
+                            case '2':
+                                document.querySelector('.nav-tab[href="scan.html"]').click();
+                                break;
+                            case '3':
+                                document.querySelector('.nav-tab[href="profile.html"]').click();
+                                break;
+                            case '4':
+                                document.querySelector('.nav-tab[href="history.html"]').click();
+                                break;
+                        }
+                    }
+                });
+            });
+
+            // Gestion du swipe pour mobile
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            document.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+
+            document.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const swipeDistance = touchEndX - touchStartX;
+
+                if (Math.abs(swipeDistance) > swipeThreshold) {
+                    const activeTab = document.querySelector('.nav-tab.active');
+                    const tabs = Array.from(document.querySelectorAll('.nav-tab'));
+                    const currentIndex = tabs.indexOf(activeTab);
+
+                    if (swipeDistance > 0 && currentIndex > 0) {
+                        // Swipe droite - aller à l'onglet précédent
+                        tabs[currentIndex - 1].click();
+                    } else if (swipeDistance < 0 && currentIndex < tabs.length - 1) {
+                        // Swipe gauche - aller à l'onglet suivant
+                        tabs[currentIndex + 1].click();
+                    }
+                }
+            }
+
+            // Indicateur de chargement pour la navigation
+            function showNavigationLoader() {
+                const loader = document.createElement('div');
+                loader.className = 'navigation-loader';
+                loader.innerHTML = `
+            <div class="loader-spinner"></div>
+        `;
+                loader.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        `;
+
+                document.body.appendChild(loader);
+
+                setTimeout(() => {
+                    if (loader.parentNode) {
+                        loader.parentNode.removeChild(loader);
+                    }
+                }, 1000);
+            }
+        </script>
+<script>
+    let userProfile = {
+        name: 'Mohamed Ben Ali',
+        age: '35',
+        gender: 'male',
+        conditions: ['Diabète'],
+        diet: 'Équilibré',
+        activityLevel: 'light',
+        healthGoals: 'weight-loss',
+        allergies: ['Noix', 'Gluten', 'Arachides', 'Pollen', 'Acariens']
+    };
+
+    function goBack() {
+        showNotification('Retour à l\'accueil...');
+        setTimeout(() => window.location.href = "index.html", 800);
+    }
+
+    function toggleCheckbox(element, inputId = null) {
+        const checkbox = element.querySelector('input');
+        checkbox.checked = !checkbox.checked;
+
+        if (checkbox.checked) {
+            element.classList.add('active');
+            if (inputId === 'otherCondition') {
+                document.getElementById('otherConditionInput').style.display = 'block';
+            }
+        } else {
+            element.classList.remove('active');
+            if (inputId === 'otherCondition') {
+                document.getElementById('otherConditionInput').style.display = 'none';
+            }
+        }
+        updateProgress();
+    }
+
+    function selectDiet(element) {
+        // Retirer la sélection précédente
+        document.querySelectorAll('.diet-option').forEach(opt => {
+            opt.classList.remove('selected');
+        });
+
+        // Ajouter la nouvelle sélection
+        element.classList.add('selected');
+        userProfile.diet = element.querySelector('.diet-label').textContent;
+        updateProgress();
+    }
+
+    function toggleAllergy(element) {
+        element.classList.toggle('selected');
+        updateProgress();
+    }
+
+    function updateProgress() {
+        let completed = 0;
+        const total = 8; // Nombre total de sections
+
+        // Vérifier chaque section
+        if (document.getElementById('userName').value) completed++;
+        if (document.getElementById('userAge').value) completed++;
+        if (document.getElementById('userGender').value) completed++;
+        if (document.querySelectorAll('.checkbox-item.active').length > 0) completed++;
+        if (document.querySelector('.diet-option.selected')) completed++;
+        if (document.getElementById('activityLevel').value) completed++;
+        if (document.getElementById('healthGoals').value) completed++;
+        if (document.querySelectorAll('.allergy-chip.selected').length > 0) completed++;
+
+        const percent = Math.round((completed / total) * 100);
+        document.getElementById('completionPercent').textContent = percent + '%';
+        document.getElementById('progressFill').style.width = percent + '%';
+        document.getElementById('progressBar').style.display = 'block';
+
+        return percent;
+    }
+
+    function saveProfile() {
+        const progress = updateProgress();
+
+        if (progress < 50) {
+            showNotification('⚠️ Complétez au moins 50% du profil pour sauvegarder');
+            return;
+        }
+
+        // Collecter les données
+        userProfile.name = document.getElementById('userName').value;
+        userProfile.age = document.getElementById('userAge').value;
+        userProfile.gender = document.getElementById('userGender').value;
+        userProfile.activityLevel = document.getElementById('activityLevel').value;
+        userProfile.healthGoals = document.getElementById('healthGoals').value;
+
+        // Conditions sélectionnées
+        userProfile.conditions = [];
+        document.querySelectorAll('.checkbox-item.active').forEach(item => {
+            userProfile.conditions.push(item.querySelector('label').textContent);
+        });
+
+        // Allergies sélectionnées
+        userProfile.allergies = [];
+        document.querySelectorAll('.allergy-chip.selected').forEach(chip => {
+            userProfile.allergies.push(chip.textContent);
+        });
+
+        // Ajouter les allergies du champ texte
+        const otherAllergies = document.querySelector('.form-input[placeholder*="allergies"]').value;
+        if (otherAllergies) {
+            otherAllergies.split(',').forEach(allergy => {
+                const trimmed = allergy.trim();
+                if (trimmed) userProfile.allergies.push(trimmed);
+            });
+        }
+
+        // Simulation de sauvegarde
+        showNotification('💾 Profil sauvegardé avec succès !');
+
+        // Redirection après sauvegarde
+        setTimeout(() => {
+            showNotification('🎯 Redirection vers le scanner...');
+            setTimeout(() => window.location.href = "scan.html", 1000);
+        }, 1500);
+
+        // Ici, vous enverriez userProfile à votre backend
+        console.log('Profil utilisateur sauvegardé:', userProfile);
+    }
+
+    function showNotification(message) {
+        const notification = document.getElementById('notification');
+        notification.textContent = message;
+        notification.style.display = 'block';
+
+        setTimeout(() => {
+            notification.style.display = 'none';
+        }, 3000);
+    }
+
+    // Initialisation avec des exemples pré-remplis
+    document.addEventListener('DOMContentLoaded', function() {
+        // Pré-sélectionner les éléments d'exemple
+        document.getElementById('userName').value = 'Mohamed Ben Ali';
+        document.getElementById('userAge').value = '35';
+        document.getElementById('userGender').value = 'male';
+        document.getElementById('activityLevel').value = 'light';
+        document.getElementById('healthGoals').value = 'weight-loss';
+
+        // Activer les checkboxes d'exemple
+        document.querySelectorAll('.checkbox-item.active').forEach(item => {
+            item.querySelector('input').checked = true;
+        });
+
+        // Sélectionner le régime d'exemple
+        document.querySelector('.diet-option.selected').click();
+
+        // Sélectionner les allergies d'exemple
+        document.querySelectorAll('.allergy-chip.selected').forEach(chip => {
+            chip.click(); // Désélectionner puis resélectionner pour l'effet visuel
+            chip.click();
+        });
+
+        // Mettre à jour la progression initiale
+        updateProgress();
+
+        // Écouter les changements dans les champs
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('change', updateProgress);
+            input.addEventListener('input', updateProgress);
+        });
+    });
+</script>
+</body>
+</html>

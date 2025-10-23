@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChoufProduitTN - Accueil</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #062609 0%, #0a400c 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .phone-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px;
+            height: 100%;
+            width: 100%;
+        }
+
+        .phone-frame {
+            width: 300px;
+            height: 480px;
+            background: #ffffff;
+            border-radius: 45px;
+            border: 12px solid #000000; /* contour noir */
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            position: relative;
+            transform: rotateX(0deg) rotateY(0deg);
+            transition: transform 0.5s ease;
+            margin: auto;
+            padding-top: 60px;
+        }
+
+        .phone-frame:hover {
+            transform: rotateX(6deg) rotateY(-4deg);
+        }
+
+        .top-notch {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 30px;
+            background: #000000; /* caméra noire */
+            border-radius: 15px;
+        }
+
+        .logo-image {
+            width: 180px;
+            margin-bottom: 20px;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .app-name {
+            font-size: 36px;
+            font-weight: 700;
+            color: #0a400c; /* couleur thème */
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+            margin-bottom: 5px;
+        }
+
+        .slogan {
+            font-size: 16px;
+            color: #0a400c; /* couleur thème */
+            text-align: center;
+            margin: 5px 25px 30px;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .enter-btn {
+            background: linear-gradient(90deg, #0a400c, #1d7b23);
+            color: #fff;
+            border: none;
+            font-size: 20px;
+            font-weight: 600;
+            padding: 14px 45px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.08);
+            background: linear-gradient(90deg, #1d7b23, #0a400c);
+        }
+
+        .shadow {
+            position: absolute;
+            bottom: -50px;
+            width: 320px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            filter: blur(20px);
+            opacity: 0.7;
+            transform: scale(1);
+            transition: all 0.4s ease;
+        }
+
+        .phone-frame:hover + .shadow {
+            transform: scale(1.1);
+            opacity: 0.85;
+        }
+
+        /* ===== Animations ===== */
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+<div class="phone-container">
+    <div class="phone-frame">
+        <div class="top-notch"></div>
+
+        <!-- Logo et nom -->
+        <img src="amin.png" alt="Logo" class="logo-image">
+        <div class="app-name">ChoufProduit</div>
+        <div class="slogan">Les étiquettes n'auront plus de secrets.</div>
+
+        <button class="enter-btn" onclick="goToMenu()">Entrer</button>
+    </div>
+    <div class="shadow"></div>
+</div>
+
+<script>
+    function goToMenu() {
+        window.location.href = "menu.html";
+    }
+</script>
+</body>
+</html>
